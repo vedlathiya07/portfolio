@@ -325,3 +325,134 @@ button {
   color: var(--text-muted);
   font-size: 0.875rem;
 }
+
+/* ==========================================================================
+   6. Hero Section & Figma-Styled Photo Frame
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-10);
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: var(--space-2);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  color: var(--text-muted);
+  max-width: 48ch;
+  margin-bottom: var(--space-4);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* Figma selection box around the photo frame */
+.figma-selection {
+  position: relative;
+  padding: 10px;
+  border: 1.5px solid var(--accent);
+  background-color: transparent;
+  transition: transform 0.25s ease;
+}
+
+.figma-selection:hover {
+  transform: translateY(-4px);
+}
+
+/* 4 square corner handles */
+.handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--surface);
+  border: 1.5px solid var(--accent);
+}
+
+.handle-tl { top: -5px; left: -5px; }
+.handle-tr { top: -5px; right: -5px; }
+.handle-bl { bottom: -5px; left: -5px; }
+.handle-br { bottom: -5px; right: -5px; }
+
+/* "Ved" cursor tag */
+.cursor-tag {
+  position: absolute;
+  top: -18px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cursor-tag span {
+  background-color: var(--accent);
+  color: #FAF9F6;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Rounded frame with warm orange-to-cream background */
+.photo-frame {
+  width: 300px;
+  height: 350px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, #FAF0E4 0%, #F7DFC7 55%, #F2B88E 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .photo-frame {
+  background: linear-gradient(165deg, #352B24 0%, #4A3426 55%, #7A4322 100%);
+}
+
+/* Bottom-aligned portrait without cropping or stretching the face */
+.profile-photo {
+  width: 100%;
+  height: 94%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 16px rgba(26, 26, 26, 0.16));
+  animation: photoFadeIn 0.6s ease both;
+}
+
+@keyframes photoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
