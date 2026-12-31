@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design System Tokens
+   ========================================================================== */
+:root {
+  --bg: #F8F7F4;
+  --surface: #FFFFFF;
+  --surface-muted: #EEEDE8;
+  --text-primary: #171717;
+  --text-secondary: #575754;
+  --text-tertiary: #6E6E69;
+  --border: #E2E0DA;
+  --border-strong: #C9C6BE;
+  --accent: #C84A16;
+  --accent-hover: #AD3D0E;
+  --accent-soft: rgba(200, 74, 22, 0.08);
+  --nav-bg: rgba(248, 247, 244, 0.86);
+  --shadow-subtle: 0 1px 2px rgba(23, 23, 23, 0.04), 0 8px 24px rgba(23, 23, 23, 0.04);
+  --shadow-elevated: 0 12px 32px rgba(23, 23, 23, 0.08);
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #101110;
+  --surface: #191A18;
+  --surface-muted: #212220;
+  --text-primary: #F5F4EF;
+  --text-secondary: #B5B6B0;
+  --text-tertiary: #8C8D87;
+  --border: #30312E;
+  --border-strong: #434540;
+  --accent: #FF8350;
+  --accent-hover: #FF9A70;
+  --accent-soft: rgba(255, 131, 80, 0.12);
+  --nav-bg: rgba(16, 17, 16, 0.86);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Base & Typography
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* ==========================================================================
+   Fluid Editorial Type Scale
+   ========================================================================== */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.hero-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 6.2vw, 5.1rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.section-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.contact-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 5vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   Interactive Utilities
+   ========================================================================== */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--text-primary);
+  color: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

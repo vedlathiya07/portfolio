@@ -1,30 +1,37 @@
 # Ved Lathiya — Personal Portfolio
 
-A clean, minimal, Figma-inspired personal portfolio website for Ved Lathiya, Full Stack Developer.
+Personal developer portfolio for **Ved Lathiya**, Full Stack & React Native Developer.
 
-## Tech Used
+## Tech Stack
 
-- **HTML5** — Semantic markup (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- **CSS3** — Custom properties, 8px spacing grid, Flexbox/Grid layout, responsive breakpoints (`375px`, `768px`, `1280px+`), and `prefers-reduced-motion` support
-- **JavaScript (Vanilla)** — No frameworks, libraries, or build tools
+- **React 19** + **TypeScript**
+- **Vite** (configured with `base: './'` for root or subdirectory static hosting)
+- **Tailwind CSS v4**
+- **Motion for React** (with `prefers-reduced-motion` support)
+- **Lucide React**
 
 ## Features
 
-- **Figma-Styled Hero** — Subtle dot-grid canvas, warm gradient photo frame, 4-handle selection box, and cursor tag
-- **Dark Mode Toggle** — Warm dark grey palette persisted in `localStorage`
-- **Project Filtering** — Filter projects by `All`, `Full Stack`, or `Machine Learning`
-- **Mobile Navigation** — Responsive hamburger menu that closes automatically when a link is clicked
-- **Scroll Reveal Animations** — Lightweight `IntersectionObserver` fade-up transitions with graceful fallback if JS is disabled
+- **Editorial Design System** — Warm light (`#F8F7F4`) and dark (`#101110`) themes with system preference detection, `localStorage` persistence, and pre-paint initialization to prevent theme flash.
+- **Responsive Navigation** — Sticky header with active section tracking, accessible mobile drawer, Escape/outside-click dismissal, and skip-to-content link.
+- **Selected Projects** — Original SVG cover artwork and structured summaries for *Mafia: After Dark* (React Native, In Development), *DriveEase*, *Wanderlust*, and *Car Price Predictor*.
+- **Technical Expertise** — Structured capability breakdown across Mobile, Frontend, Backend, Databases & Services, Programming & ML, and Tools.
+- **Contact & Accessibility** — Direct email, one-click clipboard copy with screen-reader confirmation, keyboard focus management, and semantic HTML.
 
-## How to Run Locally
+## Local Development
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/vedlathiya07/portfolio.git
-   cd portfolio
-   ```
-2. Open `index.html` directly in your browser, or serve it with any static server:
-   ```bash
-   python -m http.server 8000
-   ```
-   Then visit `http://localhost:8000`.
+```bash
+npm install
+npm run dev
+```
+
+## Build & Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
+
+The production build outputs static files to `dist/`.
