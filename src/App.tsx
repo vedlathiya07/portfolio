@@ -1,4 +1,4 @@
-import { MotionConfig } from 'motion/react';
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
@@ -16,27 +16,29 @@ export function App() {
   const activeSection = useActiveSection(SECTION_IDS);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
 
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        activeSection={activeSection}
-      />
+        <Navbar
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          activeSection={activeSection}
+        />
 
-      <main id="main-content">
-        <Hero />
-        <Projects />
-        <Skills />
-        <About />
-        <Contact />
-      </main>
+        <main id="main-content">
+          <Hero />
+          <Projects />
+          <Skills />
+          <About />
+          <Contact />
+        </main>
 
-      <Footer />
-    </MotionConfig>
+        <Footer />
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

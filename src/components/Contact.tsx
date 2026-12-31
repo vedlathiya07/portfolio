@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -49,8 +49,9 @@ export function Contact() {
     }
 
     if (!succeeded) {
+      let input: HTMLInputElement | null = null;
       try {
-        const input = document.createElement('input');
+        input = document.createElement('input');
         input.value = SITE_META.email;
         input.setAttribute('readonly', '');
         input.style.position = 'fixed';
@@ -58,9 +59,12 @@ export function Contact() {
         document.body.appendChild(input);
         input.select();
         succeeded = document.execCommand('copy');
-        document.body.removeChild(input);
       } catch {
         succeeded = false;
+      } finally {
+        if (input && input.parentNode) {
+          input.parentNode.removeChild(input);
+        }
       }
     }
 
@@ -76,7 +80,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-16 sm:py-24">
       <Container>
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -134,7 +138,7 @@ export function Contact() {
               {SITE_META.resumeUrl && (
                 <a
                   href={SITE_META.resumeUrl}
-                  download
+                  download="Ved_Lathiya_Resume.pdf"
                   className={BTN_SECONDARY_CLASS}
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -206,7 +210,7 @@ export function Contact() {
               </li>
             </ul>
           </div>
-        </motion.div>
+        </m.div>
       </Container>
     </section>
   );

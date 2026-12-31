@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { FileDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { SITE_META } from '../data/portfolio';
 import type { Theme } from '../hooks/useTheme';
@@ -127,11 +126,9 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
                   >
                     {item.label}
                     {isActive && (
-                      <motion.span
-                        layoutId="nav-active-indicator"
-                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      <span
                         aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[var(--accent-text)]"
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[var(--accent-text)] transition-opacity duration-200"
                       />
                     )}
                   </a>
@@ -143,7 +140,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
           {SITE_META.resumeUrl && (
             <a
               href={SITE_META.resumeUrl}
-              download
+              download="Ved_Lathiya_Resume.pdf"
               className="hidden items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--accent-text)] hover:text-[var(--accent-text)] md:inline-flex"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -223,7 +220,7 @@ export function Navbar({ theme, onToggleTheme, activeSection }: NavbarProps) {
             <div className="mt-3 border-t border-[var(--border)] pt-3">
               <a
                 href={SITE_META.resumeUrl}
-                download
+                download="Ved_Lathiya_Resume.pdf"
                 onClick={() => setMobileOpen(false)}
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface-muted)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)]"
               >

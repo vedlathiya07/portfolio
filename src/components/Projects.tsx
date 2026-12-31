@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ArrowUpRight, ChevronDown, ChevronUp, Smartphone } from 'lucide-react';
 import { PROJECTS, type Project } from '../data/portfolio';
 import { GitHubIcon } from './Icons';
@@ -19,7 +19,7 @@ function ProminentProjectCard({ project }: { project: Project }) {
   );
 
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -123,6 +123,7 @@ function ProminentProjectCard({ project }: { project: Project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Live demo for ${project.title} (opens in a new tab)`}
                 className={BTN_COMPACT_PRIMARY_CLASS}
               >
                 <span>Live Demo</span>
@@ -134,6 +135,7 @@ function ProminentProjectCard({ project }: { project: Project }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`GitHub repository for ${project.title} (opens in a new tab)`}
                 className={BTN_COMPACT_SECONDARY_CLASS}
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
@@ -143,13 +145,13 @@ function ProminentProjectCard({ project }: { project: Project }) {
           </div>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
 function CompactProjectRow({ project }: { project: Project }) {
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -186,6 +188,7 @@ function CompactProjectRow({ project }: { project: Project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Live demo for ${project.title} (opens in a new tab)`}
                 className={BTN_COMPACT_PRIMARY_CLASS}
               >
                 <span>Live Demo</span>
@@ -197,6 +200,7 @@ function CompactProjectRow({ project }: { project: Project }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`GitHub repository for ${project.title} (opens in a new tab)`}
                 className={BTN_COMPACT_SECONDARY_CLASS}
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
@@ -206,7 +210,7 @@ function CompactProjectRow({ project }: { project: Project }) {
           </div>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
