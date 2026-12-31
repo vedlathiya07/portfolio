@@ -1,33 +1,56 @@
 import { useEffect, useState } from 'react';
 
 export function useActiveSection(sectionIds: string[]): string {
-  const [activeId, setActiveId] = useState<string>(sectionIds[0] ?? '');
+  const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (elements.length === 0) return;
+    const computeActive = () => {
+      rafId = 0;
+      const elements = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => el !== null);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (elements.length === 0) return;
 
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-28% 0px -55% 0px',
-        threshold: [0.05, 0.25, 0.5],
+      const docEl = document.documentElement;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const nearBottom = scrollBottom >= docEl.scrollHeight - 24;
+
+      if (nearBottom) {
+        setActiveId(elements[elements.length - 1].id);
+        return;
       }
-    );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const triggerY = Math.min(window.innerHeight * 0.34, 240);
+      let current = '';
+
+      for (const el of elements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > 80) {
+          current = el.id;
+        }
+      }
+
+      setActiveId(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(computeActive);
+      }
+    };
+
+    computeActive();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, [sectionIds]);
 
   return activeId;

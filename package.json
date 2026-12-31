@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "A clean, minimal, Figma-inspired personal portfolio website for Ved Lathiya, Full Stack Developer.",
+  "description": "Personal developer portfolio for Ved Lathiya, Full Stack & React Native Developer.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -18,18 +18,18 @@ export function ProjectArtwork({ id }: ProjectArtworkProps) {
 }
 
 /* --------------------------------------------------------------------------
-   01. Mafia: After Dark — Cinematic noir, antique gold, deduction card geometry
+   01. Mafia: After Dark — Cinematic noir playing cards & deduction symbolism
+   Palette: #0D1116, #191E25, #D6B275, #F4EDE0
    -------------------------------------------------------------------------- */
 function MafiaArtwork() {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D1116] text-[#F4EDE0] select-none">
-      {/* Subtle radial atmospheric lighting */}
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0D1116] select-none">
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 72% 34%, rgba(214, 178, 117, 0.16) 0%, rgba(19, 24, 32, 0.55) 48%, #0D1116 100%)',
+            'radial-gradient(circle at 50% 42%, rgba(214, 178, 117, 0.16) 0%, rgba(25, 30, 37, 0.55) 52%, #0D1116 100%)',
         }}
       />
 
@@ -39,452 +39,336 @@ function MafiaArtwork() {
         fill="none"
         aria-hidden="true"
       >
-        {/* Outer editorial hairline frame */}
-        <rect
-          x="20"
-          y="20"
-          width="600"
-          height="360"
-          rx="4"
-          stroke="#2F3643"
-          strokeWidth="1"
-        />
+        {/* Subtle atmospheric moon halo */}
+        <circle cx="320" cy="176" r="136" stroke="#D6B275" strokeOpacity="0.14" strokeWidth="1" />
+        <circle cx="320" cy="176" r="96" stroke="#D6B275" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 6" />
+        <circle cx="320" cy="112" r="34" fill="#F4EDE0" fillOpacity="0.12" />
+        <circle cx="332" cy="105" r="29" fill="#0D1116" />
 
-        {/* Crescent / eclipse arc */}
-        <circle
-          cx="450"
-          cy="145"
-          r="92"
-          stroke="#D6B275"
-          strokeOpacity="0.24"
-          strokeWidth="1"
-          strokeDasharray="3 5"
-        />
-        <circle cx="450" cy="145" r="56" fill="#131820" stroke="#D6B275" strokeOpacity="0.55" strokeWidth="1.2" />
-        <circle cx="468" cy="137" r="44" fill="#0D1116" />
-
-        {/* Layered Deduction Cards */}
-        <g className="transition-transform duration-500 ease-out group-hover:-translate-y-1">
+        {/* Left concealed card */}
+        <g className="origin-bottom transition-transform duration-500 ease-out group-hover:-rotate-2">
           <rect
-            x="338"
-            y="142"
-            width="132"
-            height="184"
-            rx="8"
-            transform="rotate(-9 338 142)"
-            fill="#131820"
-            stroke="#2F3643"
+            x="168"
+            y="108"
+            width="138"
+            height="204"
+            rx="10"
+            transform="rotate(-14 168 108)"
+            fill="#191E25"
+            stroke="#D6B275"
+            strokeOpacity="0.35"
             strokeWidth="1.2"
           />
           <rect
-            x="390"
-            y="118"
-            width="142"
-            height="198"
-            rx="8"
-            transform="rotate(4 390 118)"
-            fill="#191E25"
+            x="180"
+            y="120"
+            width="114"
+            height="180"
+            rx="5"
+            transform="rotate(-14 168 108)"
             stroke="#D6B275"
-            strokeWidth="1.4"
-          />
-          {/* Inner card border */}
-          <rect
-            x="401"
-            y="129"
-            width="120"
-            height="176"
-            rx="4"
-            transform="rotate(4 390 118)"
-            stroke="#D6B275"
-            strokeOpacity="0.35"
+            strokeOpacity="0.18"
             strokeWidth="1"
+            strokeDasharray="4 4"
           />
-          {/* Geometric diamond & dagger emblem */}
-          <path
-            d="M456 172L476 206L456 240L436 206L456 172Z"
-            stroke="#D6B275"
-            strokeWidth="1.4"
-            fill="#0D1116"
-          />
-          <circle cx="456" cy="206" r="5" fill="#D6B275" />
-          <line x1="456" y1="154" x2="456" y2="172" stroke="#D6B275" strokeOpacity="0.6" strokeWidth="1" />
-          <line x1="456" y1="240" x2="456" y2="258" stroke="#D6B275" strokeOpacity="0.6" strokeWidth="1" />
         </g>
 
-        {/* Left typographic composition */}
-        <text
-          x="48"
-          y="72"
-          fill="#D6B275"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="2.4"
-        >
-          NOIR · SOCIAL DEDUCTION
-        </text>
-        <text
-          x="48"
-          y="184"
-          fill="#F4EDE0"
-          fontSize="44"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          Mafia:
-        </text>
-        <text
-          x="48"
-          y="230"
-          fill="#D6B275"
-          fontSize="44"
-          fontStyle="italic"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          After Dark
-        </text>
+        {/* Right concealed card */}
+        <g className="origin-bottom transition-transform duration-500 ease-out group-hover:rotate-2">
+          <rect
+            x="336"
+            y="74"
+            width="138"
+            height="204"
+            rx="10"
+            transform="rotate(13 336 74)"
+            fill="#191E25"
+            stroke="#D6B275"
+            strokeOpacity="0.35"
+            strokeWidth="1.2"
+          />
+          <rect
+            x="348"
+            y="86"
+            width="114"
+            height="180"
+            rx="5"
+            transform="rotate(13 336 74)"
+            stroke="#D6B275"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+          />
+        </g>
 
-        {/* Bottom coordinate rule */}
-        <line x1="48" y1="336" x2="290" y2="336" stroke="#2F3643" strokeWidth="1" />
-        <text
-          x="48"
-          y="356"
-          fill="#BFC2C6"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="1.4"
-        >
-          ANDROID · SOCKET.IO · ZUSTAND
-        </text>
+        {/* Center dominant role card */}
+        <g className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+          <rect
+            x="246"
+            y="88"
+            width="148"
+            height="220"
+            rx="11"
+            fill="#131820"
+            stroke="#D6B275"
+            strokeWidth="1.6"
+          />
+          <rect
+            x="258"
+            y="100"
+            width="124"
+            height="196"
+            rx="6"
+            stroke="#D6B275"
+            strokeOpacity="0.4"
+            strokeWidth="1"
+          />
+
+          {/* Corner pips */}
+          <path d="M273 116L278 123L273 130L268 123Z" fill="#D6B275" />
+          <path d="M367 266L372 273L367 280L362 273Z" fill="#D6B275" />
+
+          {/* Central deduction crest: eye / dagger / diamond */}
+          <path
+            d="M320 144L352 198L320 252L288 198L320 144Z"
+            fill="#191E25"
+            stroke="#D6B275"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M296 198C304 184 312 178 320 178C328 178 336 184 344 198C336 212 328 218 320 218C312 218 304 212 296 198Z"
+            fill="#0D1116"
+            stroke="#F4EDE0"
+            strokeOpacity="0.85"
+            strokeWidth="1.3"
+          />
+          <circle cx="320" cy="198" r="6.5" fill="#D6B275" />
+          <line x1="320" y1="126" x2="320" y2="144" stroke="#D6B275" strokeOpacity="0.65" strokeWidth="1.2" />
+          <line x1="320" y1="252" x2="320" y2="270" stroke="#D6B275" strokeOpacity="0.65" strokeWidth="1.2" />
+        </g>
+
+        {/* Ground shadow */}
+        <ellipse cx="320" cy="340" rx="165" ry="12" fill="#06080B" fillOpacity="0.8" />
       </svg>
     </div>
   );
 }
 
 /* --------------------------------------------------------------------------
-   02. DriveEase — Automotive silhouette, route arc, warm sandstone & terracotta
+   02. DriveEase — Automotive editorial illustration on warm ivory
+   Palette: #F1E9DD, #252525, #D65D2D, #B9AA94
    -------------------------------------------------------------------------- */
 function DriveEaseArtwork() {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1B1917] text-[#F8F7F4] select-none">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 75% 75%, rgba(200, 74, 22, 0.22) 0%, rgba(27, 25, 23, 0.4) 55%, #141311 100%)',
-        }}
-      />
-
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1E9DD] select-none">
       <svg
         viewBox="0 0 640 400"
         className="relative h-full w-full"
         fill="none"
         aria-hidden="true"
       >
-        <rect
-          x="20"
-          y="20"
-          width="600"
-          height="360"
-          rx="4"
-          stroke="#35312C"
+        {/* Warm editorial sun arc */}
+        <circle cx="485" cy="130" r="88" fill="#D65D2D" fillOpacity="0.12" />
+        <circle cx="485" cy="130" r="54" fill="#D65D2D" fillOpacity="0.18" />
+
+        {/* Architectural horizon & road geometry */}
+        <line x1="36" y1="278" x2="604" y2="278" stroke="#B9AA94" strokeWidth="1.5" />
+        <path
+          d="M36 332C180 302 360 294 604 314"
+          stroke="#B9AA94"
+          strokeOpacity="0.7"
+          strokeWidth="1.2"
+          strokeDasharray="8 8"
+        />
+        <path
+          d="M36 364C210 332 410 322 604 342"
+          stroke="#252525"
+          strokeOpacity="0.14"
           strokeWidth="1"
         />
 
-        {/* Sweeping road / route horizon curves */}
-        <path
-          d="M20 310C160 280 310 265 620 295"
-          stroke="#FF8350"
-          strokeOpacity="0.45"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M20 326C190 302 350 290 620 318"
-          stroke="#46403A"
-          strokeWidth="1"
-          strokeDasharray="6 6"
-        />
+        {/* Ground shadow under vehicle */}
+        <ellipse cx="322" cy="279" rx="208" ry="11" fill="#252525" fillOpacity="0.16" />
 
-        {/* Minimalist automotive side silhouette */}
-        <g className="transition-transform duration-500 ease-out group-hover:translate-x-1.5">
+        {/* Detailed Fastback / Touring Sedan Illustration */}
+        <g className="transition-transform duration-500 ease-out group-hover:translate-x-2">
+          {/* Main bodywork */}
           <path
-            d="M196 264L224 222C236 206 254 198 282 198H394C424 198 446 210 468 230L522 240C536 243 546 252 546 266V274H182V268C182 265 188 264 196 264Z"
-            fill="#24211E"
-            stroke="#F5F4EF"
-            strokeOpacity="0.82"
+            d="M118 242L134 202C140 192 152 186 172 184L228 176L278 140C298 128 328 124 368 126C414 128 450 144 484 176L534 188C548 192 556 202 556 218V246C556 254 548 258 536 258H494C494 226 468 202 436 202C404 202 378 226 378 258H246C246 226 220 202 188 202C156 202 130 226 130 258H116C106 258 102 252 104 244L118 242Z"
+            fill="#252525"
+          />
+
+          {/* Lower sill & aerodynamic trim */}
+          <path
+            d="M244 248H380"
+            stroke="#B9AA94"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+
+          {/* Side character crease */}
+          <path
+            d="M150 204C236 196 364 196 492 204"
+            stroke="#B9AA94"
+            strokeOpacity="0.55"
             strokeWidth="1.5"
-            strokeLinejoin="round"
+            strokeLinecap="round"
           />
-          {/* Cabin window line */}
+
+          {/* Daylight opening (side windows) */}
           <path
-            d="M242 228L264 208H382C402 208 420 216 436 228H242Z"
-            stroke="#FF8350"
-            strokeOpacity="0.7"
-            strokeWidth="1.2"
-            fill="#171513"
+            d="M244 174L284 145C302 134 328 132 362 134C398 136 428 148 454 174H244Z"
+            fill="#F1E9DD"
           />
-          {/* Wheels */}
-          <circle cx="256" cy="276" r="24" fill="#141311" stroke="#F5F4EF" strokeWidth="1.5" />
-          <circle cx="256" cy="276" r="9" stroke="#FF8350" strokeWidth="1.3" />
-          <circle cx="470" cy="276" r="24" fill="#141311" stroke="#F5F4EF" strokeWidth="1.5" />
-          <circle cx="470" cy="276" r="9" stroke="#FF8350" strokeWidth="1.3" />
+          {/* B-pillar */}
+          <path d="M350 133L344 175" stroke="#252525" strokeWidth="5" />
+          {/* Side mirror */}
+          <rect x="424" y="170" width="16" height="9" rx="4" fill="#252525" />
+
+          {/* Taillight & Headlight accents */}
+          <path d="M126 198L148 195L142 206H122Z" fill="#D65D2D" />
+          <path d="M532 194L552 202L546 210L526 204Z" fill="#D65D2D" />
+
+          {/* Rear Wheel */}
+          <circle cx="188" cy="252" r="36" fill="#252525" />
+          <circle cx="188" cy="252" r="24" fill="#F1E9DD" stroke="#B9AA94" strokeWidth="2" />
+          <circle cx="188" cy="252" r="10" fill="#252525" />
+          <circle cx="188" cy="252" r="4" fill="#D65D2D" />
+          <path d="M188 228V276M164 252H212M171 235L205 269M205 235L171 269" stroke="#252525" strokeWidth="1.5" />
+
+          {/* Front Wheel */}
+          <circle cx="436" cy="252" r="36" fill="#252525" />
+          <circle cx="436" cy="252" r="24" fill="#F1E9DD" stroke="#B9AA94" strokeWidth="2" />
+          <circle cx="436" cy="252" r="10" fill="#252525" />
+          <circle cx="436" cy="252" r="4" fill="#D65D2D" />
+          <path d="M436 228V276M412 252H460M419 235L453 269M453 235L419 269" stroke="#252525" strokeWidth="1.5" />
         </g>
-
-        {/* Route waypoints */}
-        <circle cx="110" cy="294" r="4" fill="#FF8350" />
-        <circle cx="554" cy="290" r="4" stroke="#FF8350" strokeWidth="1.5" fill="#1B1917" />
-
-        <text
-          x="48"
-          y="72"
-          fill="#FF8350"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="2.4"
-        >
-          MOBILITY · FULL STACK MERN
-        </text>
-        <text
-          x="48"
-          y="132"
-          fill="#F8F7F4"
-          fontSize="44"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          DriveEase
-        </text>
-        <text
-          x="48"
-          y="356"
-          fill="#B5B6B0"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="1.4"
-        >
-          SEARCH · BOOKING · RAZORPAY
-        </text>
       </svg>
     </div>
   );
 }
 
 /* --------------------------------------------------------------------------
-   03. Wanderlust — Topographic contour lines, compass meridian, earthy slate
+   03. Wanderlust — Layered mountain travel poster
+   Palette: #E5E8D8, #456653, #819B78, #F8F2DF
    -------------------------------------------------------------------------- */
 function WanderlustArtwork() {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#14201E] text-[#F2F4F0] select-none">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 68% 45%, rgba(111, 158, 144, 0.22) 0%, rgba(20, 32, 30, 0.5) 55%, #0F1816 100%)',
-        }}
-      />
-
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E5E8D8] select-none">
       <svg
         viewBox="0 0 640 400"
         className="relative h-full w-full"
         fill="none"
         aria-hidden="true"
       >
-        <rect
-          x="20"
-          y="20"
-          width="600"
-          height="360"
-          rx="4"
-          stroke="#283B37"
-          strokeWidth="1"
+        {/* Warm cream sun disc */}
+        <circle
+          cx="450"
+          cy="126"
+          r="56"
+          fill="#F8F2DF"
+          className="transition-transform duration-500 ease-out group-hover:-translate-y-1.5"
+        />
+        <circle cx="450" cy="126" r="76" stroke="#F8F2DF" strokeOpacity="0.65" strokeWidth="1.5" />
+
+        {/* Distant mist ridge */}
+        <path
+          d="M0 245L110 170L215 218L340 138L460 210L565 162L640 198V400H0V245Z"
+          fill="#819B78"
+          fillOpacity="0.45"
         />
 
-        {/* Topographic elevation contours */}
-        <g className="transition-transform duration-500 ease-out group-hover:scale-[1.02] origin-center">
-          <path
-            d="M270 340C300 265 365 245 430 220C495 195 545 140 585 75"
-            stroke="#6F9E90"
-            strokeOpacity="0.28"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M315 350C345 280 405 262 465 240C525 218 570 175 600 125"
-            stroke="#6F9E90"
-            strokeOpacity="0.42"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M365 360C395 298 448 282 505 262C560 242 592 210 612 175"
-            stroke="#9AC4B7"
-            strokeOpacity="0.55"
-            strokeWidth="1.2"
-          />
-          <ellipse
-            cx="470"
-            cy="176"
-            rx="68"
-            ry="44"
-            transform="rotate(-22 470 176)"
-            stroke="#9AC4B7"
-            strokeOpacity="0.5"
-            strokeWidth="1.2"
-          />
-          <ellipse
-            cx="470"
-            cy="176"
-            rx="36"
-            ry="22"
-            transform="rotate(-22 470 176)"
-            stroke="#D6E6E0"
-            strokeOpacity="0.7"
-            strokeWidth="1.2"
-          />
-        </g>
+        {/* Midground mountain range */}
+        <path
+          d="M0 278L88 214L190 264L305 168L418 254L525 186L640 248V400H0V278Z"
+          fill="#819B78"
+          className="transition-transform duration-500 ease-out group-hover:translate-x-1"
+        />
 
-        {/* Compass meridian crosshairs */}
-        <circle cx="470" cy="176" r="3.5" fill="#D6E6E0" />
-        <line x1="470" y1="86" x2="470" y2="266" stroke="#6F9E90" strokeOpacity="0.25" strokeDasharray="3 4" />
-        <line x1="380" y1="176" x2="560" y2="176" stroke="#6F9E90" strokeOpacity="0.25" strokeDasharray="3 4" />
+        {/* Atmospheric cream valley band */}
+        <path
+          d="M0 308C140 282 280 318 420 294C510 278 585 288 640 302V400H0V308Z"
+          fill="#F8F2DF"
+          fillOpacity="0.72"
+        />
 
-        <text
-          x="48"
-          y="72"
-          fill="#9AC4B7"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="2.4"
-        >
-          TRAVEL · STAYS &amp; LISTINGS
-        </text>
-        <text
-          x="48"
-          y="196"
-          fill="#F2F4F0"
-          fontSize="44"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          Wanderlust
-        </text>
-        <text
-          x="48"
-          y="356"
-          fill="#A9BEB7"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="1.4"
-        >
-          NODE.JS · MONGODB · CLOUDINARY
-        </text>
+        {/* Foreground deep sage peaks */}
+        <path
+          d="M0 330L135 248L255 314L388 232L512 318L640 266V400H0V330Z"
+          fill="#456653"
+        />
+
+        {/* Winding valley river contour */}
+        <path
+          d="M280 400C295 362 338 352 356 332C374 312 342 296 368 278"
+          stroke="#F8F2DF"
+          strokeOpacity="0.85"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );
 }
 
 /* --------------------------------------------------------------------------
-   04. Car Price Predictor — Abstract regression geometry & plotted coordinates
+   04. Car Price Predictor — Conceptual regression geometry on muted blue
+   Palette: #E8EDF4, #334B68, #7896B5, #FFFFFF
    -------------------------------------------------------------------------- */
 function CarPriceArtwork() {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#17191C] text-[#F4F5F6] select-none">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 72% 40%, rgba(160, 176, 196, 0.14) 0%, rgba(23, 25, 28, 0.5) 55%, #111315 100%)',
-        }}
-      />
-
+    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8EDF4] select-none">
       <svg
         viewBox="0 0 640 400"
         className="relative h-full w-full"
         fill="none"
         aria-hidden="true"
       >
-        <rect
-          x="20"
-          y="20"
-          width="600"
-          height="360"
-          rx="4"
-          stroke="#2A2E34"
-          strokeWidth="1"
-        />
+        {/* Crisp white plotting canvas */}
+        <rect x="44" y="38" width="552" height="324" rx="12" fill="#FFFFFF" />
 
-        {/* Coordinate axes */}
-        <line x1="300" y1="86" x2="300" y2="310" stroke="#363B42" strokeWidth="1" />
-        <line x1="300" y1="310" x2="585" y2="310" stroke="#363B42" strokeWidth="1" />
-
-        {/* Subtle geometric regression curve */}
-        <path
-          d="M310 292C375 262 435 208 575 112"
-          stroke="#FF8350"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M310 292C375 262 435 208 575 112"
-          stroke="#FF8350"
-          strokeOpacity="0.22"
-          strokeWidth="10"
-          strokeLinecap="round"
-        />
-
-        {/* Abstract coordinate nodes */}
-        <g className="transition-transform duration-500 ease-out group-hover:translate-y-[-3px]">
-          <circle cx="342" cy="264" r="4" fill="#9AA4B2" />
-          <circle cx="378" cy="248" r="3.5" fill="#F4F5F6" />
-          <circle cx="408" cy="212" r="4" fill="#9AA4B2" />
-          <circle cx="445" cy="198" r="4.5" fill="#FF8350" />
-          <circle cx="486" cy="166" r="3.5" fill="#F4F5F6" />
-          <circle cx="525" cy="154" r="4" fill="#9AA4B2" />
-          <circle cx="558" cy="120" r="4.5" fill="#F4F5F6" />
+        {/* Subtle mathematical grid */}
+        <g stroke="#E8EDF4" strokeWidth="1.2">
+          <line x1="96" y1="96" x2="544" y2="96" />
+          <line x1="96" y1="154" x2="544" y2="154" />
+          <line x1="96" y1="212" x2="544" y2="212" />
+          <line x1="96" y1="270" x2="544" y2="270" />
+          <line x1="168" y1="74" x2="168" y2="322" />
+          <line x1="272" y1="74" x2="272" y2="322" />
+          <line x1="376" y1="74" x2="376" y2="322" />
+          <line x1="480" y1="74" x2="480" y2="322" />
         </g>
 
-        <text
-          x="48"
-          y="72"
-          fill="#9AA4B2"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="2.4"
-        >
-          REGRESSION · FLASK API
-        </text>
-        <text
-          x="48"
-          y="184"
-          fill="#F4F5F6"
-          fontSize="40"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          Car Price
-        </text>
-        <text
-          x="48"
-          y="228"
-          fill="#9AA4B2"
-          fontSize="40"
-          fontStyle="italic"
-          fontFamily="Instrument Serif, Georgia, serif"
-          letterSpacing="-0.5"
-        >
-          Predictor
-        </text>
-        <text
-          x="48"
-          y="356"
-          fill="#9AA4B2"
-          fontSize="11"
-          fontFamily="JetBrains Mono, monospace"
-          letterSpacing="1.4"
-        >
-          PYTHON · SCIKIT-LEARN · PANDAS
-        </text>
+        {/* Coordinate axes */}
+        <line x1="96" y1="74" x2="96" y2="322" stroke="#7896B5" strokeWidth="1.6" />
+        <line x1="96" y1="322" x2="544" y2="322" stroke="#7896B5" strokeWidth="1.6" />
+
+        {/* Conceptual confidence band */}
+        <path
+          d="M112 280C215 248 310 190 528 96L528 134C320 226 225 276 112 302Z"
+          fill="#7896B5"
+          fillOpacity="0.16"
+        />
+
+        {/* Regression curve */}
+        <path
+          d="M112 291C220 262 315 208 528 115"
+          stroke="#334B68"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+
+        {/* Conceptual scatter nodes */}
+        <g className="transition-transform duration-500 ease-out group-hover:-translate-y-1">
+          <circle cx="142" cy="272" r="5" fill="#7896B5" />
+          <circle cx="186" cy="278" r="4.5" fill="#334B68" />
+          <circle cx="228" cy="236" r="5.5" fill="#7896B5" />
+          <circle cx="274" cy="232" r="4.5" fill="#334B68" />
+          <circle cx="322" cy="196" r="6" fill="#FFFFFF" stroke="#334B68" strokeWidth="2.5" />
+          <circle cx="372" cy="186" r="5" fill="#7896B5" />
+          <circle cx="424" cy="150" r="5.5" fill="#334B68" />
+          <circle cx="468" cy="146" r="4.5" fill="#7896B5" />
+          <circle cx="512" cy="118" r="6" fill="#FFFFFF" stroke="#334B68" strokeWidth="2.5" />
+        </g>
       </svg>
     </div>
   );
