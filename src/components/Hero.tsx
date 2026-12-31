@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ArrowDownRight, FileDown, Mail, MapPin } from 'lucide-react';
 import { SITE_META } from '../data/portfolio';
 import profileImg from '../../assets/profile.webp';
@@ -14,7 +14,7 @@ export function Hero() {
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Introduction */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
@@ -47,7 +47,7 @@ export function Hero() {
               {SITE_META.resumeUrl ? (
                 <a
                   href={SITE_META.resumeUrl}
-                  download
+                  download="Ved_Lathiya_Resume.pdf"
                   className={BTN_SECONDARY_CLASS}
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
@@ -88,10 +88,10 @@ export function Hero() {
                 <span>{SITE_META.email}</span>
               </a>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Natural Editorial Portrait Composition */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
@@ -115,7 +115,7 @@ export function Hero() {
                 />
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </Container>
     </section>

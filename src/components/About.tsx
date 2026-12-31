@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ABOUT_INFO } from '../data/portfolio';
 import { Container, SECTION_CLASS } from './ui';
 
@@ -10,7 +10,7 @@ export function About() {
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Personal Introduction */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -28,10 +28,10 @@ export function About() {
                 </p>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Secondary Education Ledger */}
-          <motion.aside
+          <m.aside
             aria-label="Education"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -69,7 +69,7 @@ export function About() {
                 </dd>
               </div>
             </dl>
-          </motion.aside>
+          </m.aside>
         </div>
       </Container>
     </section>

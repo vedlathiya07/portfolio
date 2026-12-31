@@ -24,15 +24,14 @@ export const SITE_META = {
   monogram: 'VL',
   role: 'Full Stack & React Native Developer',
   heroSummary:
-    'I build mobile apps and web applications, from the user interface to the APIs behind them.',
+    'I build web and mobile applications with React, React Native and Node.js. My recent projects include a car rental platform and a real-time multiplayer game.',
   location: 'Ahmedabad, India',
   email: 'vedlathiya51@gmail.com',
   githubUrl: 'https://github.com/vedlathiya07',
   githubHandle: 'github.com/vedlathiya07',
   linkedinUrl: 'https://linkedin.com/in/vedlathiya',
   linkedinHandle: 'linkedin.com/in/vedlathiya',
-  // Set to a valid path (e.g. './assets/Ved_Lathiya_Resume.pdf') when a verified resume file is added.
-  resumeUrl: null as string | null,
+  resumeUrl: './assets/Ved_Lathiya_Resume.pdf' as string | null,
 };
 
 export const PROJECTS: Project[] = [
@@ -78,7 +77,6 @@ export const PROJECTS: Project[] = [
       'A travel accommodation platform with property listings, booking management, date-conflict detection and reviews.',
     technologies: ['Node.js', 'Express.js', 'MongoDB', 'EJS', 'Passport.js', 'Cloudinary'],
     githubUrl: 'https://github.com/vedlathiya07/Wanderlust',
-    liveUrl: 'https://wanderlust-ir39.onrender.com/listings',
   },
   {
     id: 'car-price',
@@ -103,22 +101,22 @@ export const SUPPORTING_SKILLS: SkillGroup[] = [
   {
     id: 'mobile',
     title: 'Mobile Development',
-    items: ['React Native', 'TypeScript', 'React Navigation', 'Zustand', 'Reanimated'],
+    items: ['React Navigation', 'Zustand', 'Reanimated'],
   },
   {
     id: 'frontend',
     title: 'Frontend',
-    items: ['React.js', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'EJS'],
+    items: ['JavaScript', 'HTML5', 'CSS3', 'Bootstrap', 'EJS'],
   },
   {
     id: 'backend',
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'Socket.IO', 'JWT', 'Passport.js'],
+    items: ['Express.js', 'REST APIs', 'Socket.IO', 'JWT', 'Passport.js'],
   },
   {
     id: 'databases',
     title: 'Databases & Services',
-    items: ['MongoDB', 'SQL', 'Firebase', 'Cloudinary', 'Razorpay'],
+    items: ['SQL', 'Firebase', 'Cloudinary', 'Razorpay'],
   },
   {
     id: 'ml',

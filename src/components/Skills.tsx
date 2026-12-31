@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import {
   Code2,
   Cpu,
@@ -75,7 +75,7 @@ export function Skills() {
           {SUPPORTING_SKILLS.map((group, idx) => {
             const Icon = CATEGORY_ICONS[group.id] ?? Cpu;
             return (
-              <motion.div
+              <m.div
                 key={group.id}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ export function Skills() {
                 <p className="text-[0.9375rem] leading-relaxed text-[var(--text-secondary)] sm:col-span-8">
                   {group.items.join(' · ')}
                 </p>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
